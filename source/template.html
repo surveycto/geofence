@@ -1,0 +1,84 @@
+<div class="label default-question-text-size" dir="auto">{{{LABEL}}}</div>
+
+{{#MEDIAIMAGE}}
+<img data-geofence-media="image" data-src="{{MEDIAIMAGE}}" class="media-image" />
+{{/MEDIAIMAGE}}
+
+{{#MEDIAAUDIO}}
+<audio controls controlsList="nodownload" data-geofence-media="audio" data-src="{{MEDIAAUDIO}}">
+  Your browser does not support the audio element.
+</audio>
+{{/MEDIAAUDIO}}
+
+{{#MEDIAVIDEO}}
+<video width="100%" height="*" controls controlsList="nodownload" data-geofence-media="video" data-src="{{MEDIAVIDEO}}">
+  Your browser does not support the video tag.
+</video>
+{{/MEDIAVIDEO}}
+
+<div class="hint default-hint-text-size" dir="auto">{{{HINT}}}</div>
+
+<!-- Status Banner -->
+<div id="status-banner" class="status-banner status-loading">
+  <div id="status-text" class="status-text">Initializing...</div>
+  <div id="gps-accuracy" class="gps-accuracy"></div>
+  <div id="distance-info" class="distance-info"></div>
+</div>
+
+<!-- Offline notice (shown when tiles fail to load) -->
+<div id="offline-banner" class="offline-banner" style="display:none;">
+  <span id="offline-text">Map tiles unavailable offline — boundaries and your position are still shown, and the location check still works.</span>
+  <button id="offline-dismiss" class="offline-dismiss" type="button" aria-label="Dismiss">&times;</button>
+</div>
+
+<!-- Map Container -->
+<div id="map-container">
+  <div id="map"></div>
+  <button id="gps-btn" class="gps-btn" title="Center on GPS location">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+      <circle cx="12" cy="12" r="4" fill="currentColor" />
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" fill="none" />
+    </svg>
+  </button>
+</div>
+
+<!-- Polygon Legend -->
+<div id="legend" class="legend"></div>
+
+<!-- External directions link (show_navigate) -->
+<div id="navigate-row" class="navigate-row" style="display:none;">
+  <a id="navigate-link" class="navigate-link" href="#" target="_blank" rel="noopener noreferrer">
+    Directions to the zone centre
+  </a>
+</div>
+
+<!-- Action Buttons -->
+<div id="action-buttons" class="action-buttons">
+  <button id="recheck-btn" class="action-btn">Re-check</button>
+  <button id="manual-btn" class="action-btn" style="display:none;">Place manually</button>
+  <button id="use-gps-btn" class="action-btn" style="display:none;">Use GPS</button>
+  <button id="continue-btn" class="action-btn action-btn-warning" style="display:none;">Continue anyway</button>
+  <button id="override-btn" class="action-btn action-btn-warning" style="display:none;">Override with reason</button>
+</div>
+
+<!-- Override Dialog -->
+<div id="override-dialog" class="overlay" style="display:none;">
+  <div class="dialog">
+    <h3 id="override-title">Override Reason</h3>
+    <p id="override-prompt">Please provide a reason for overriding the geofence check:</p>
+    <textarea id="override-reason" rows="3" placeholder="Enter reason..."></textarea>
+    <div class="dialog-buttons">
+      <button id="override-cancel" class="action-btn">Cancel</button>
+      <button id="override-confirm" class="action-btn action-btn-warning">Confirm Override</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden field for storing result (readonly display) -->
+{{#READONLY}}
+<input type="text" value="{{CURRENT_ANSWER}}" id="text-field" class="response default-answer-text-size" dir="auto"
+  readonly {{^CURRENT_ANSWER}}style="display:none" {{/CURRENT_ANSWER}} />
+{{/READONLY}}
+{{^READONLY}}
+<input type="hidden" value="{{CURRENT_ANSWER}}" id="text-field" />
+{{/READONLY}}

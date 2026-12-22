@@ -1,0 +1,54 @@
+{
+  "name": "geofence",
+  "version": "2.0.7",
+  "author": "SurveyCTO",
+  "description": "Validates whether a GPS location falls within predefined polygon boundaries.",
+  "supportedFieldTypes": [
+    "text"
+  ],
+  "externalCss": [
+    "leaflet.css"
+  ],
+  "externalJs": [
+    "leaflet.min.js",
+    "turf.min.js",
+    "pmtiles.js",
+    "protomaps-leaflet.js",
+    "sql-wasm.js",
+    "offline-basemap.js"
+  ],
+  "hideDefaultRequiredMessage": false,
+  "hideDefaultConstraintMessage": false,
+  "bundledDependencies": [
+    {
+      "name": "leaflet",
+      "version": "1.9.4",
+      "license": "BSD-2-Clause",
+      "licenseFile": "LICENSE-leaflet.txt"
+    },
+    {
+      "name": "@turf/turf",
+      "version": "6.5.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE-turf.txt"
+    },
+    {
+      "name": "pmtiles",
+      "version": "4.5.0",
+      "license": "BSD-3-Clause",
+      "licenseFile": "LICENSE-pmtiles.txt"
+    },
+    {
+      "name": "protomaps-leaflet",
+      "version": "5.1.0",
+      "license": "BSD-3-Clause",
+      "licenseFile": "LICENSE-protomaps-leaflet.txt"
+    },
+    {
+      "name": "sql.js",
+      "version": "1.17.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE-sql.js.txt"
+    }
+  ]
+}

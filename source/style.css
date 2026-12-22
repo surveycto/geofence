@@ -1,0 +1,445 @@
+/* Prevent Leaflet internals from inflating iframe scroll height.
+   overflow:clip makes scrollHeight === clientHeight (no scroll concept),
+   unlike overflow:hidden where scrollHeight still reports full content height. */
+html, body {
+  overflow: hidden !important;
+  overflow: clip !important;
+  height: auto !important;
+}
+
+/* When measured content exceeds the height cap, script.js adds this class so the
+   body scrolls internally rather than clipping the overflow away. <html> stays
+   clipped, so scrollHeight still cannot drive the iframe height. */
+body.content-overflow {
+  overflow-y: auto !important;
+}
+
+/* Label and Hint */
+.label {
+  margin: 0.75rem 0;
+}
+
+.hint {
+  margin: 0.5rem 0;
+  color: rgba(0, 0, 0, 0.65);
+  font-style: italic;
+}
+
+.media-image {
+  max-width: 100%;
+  height: auto;
+  margin: 0.5rem 0;
+}
+
+/* Status Banner */
+.status-banner {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  transition: background-color 0.3s ease;
+}
+
+.status-loading {
+  background-color: #e3f2fd;
+  border: 1px solid #90caf9;
+}
+
+.status-inside {
+  background-color: #e8f5e9;
+  border: 1px solid #81c784;
+}
+
+.status-outside {
+  background-color: #fff3e0;
+  border: 1px solid #ffb74d;
+}
+
+.status-error {
+  background-color: #ffebee;
+  border: 1px solid #ef9a9a;
+}
+
+.status-override {
+  background-color: #fff8e1;
+  border: 1px solid #ffc107;
+}
+
+.status-text {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.status-inside .status-text {
+  color: #2e7d32;
+}
+
+.status-outside .status-text {
+  color: #e65100;
+}
+
+.status-error .status-text {
+  color: #c62828;
+}
+
+.status-loading .status-text {
+  color: #1565c0;
+}
+
+.status-override .status-text {
+  color: #f57c00;
+}
+
+.gps-accuracy {
+  font-size: 0.85rem;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.gps-accuracy.warning {
+  color: #f57c00;
+}
+
+.gps-accuracy.critical {
+  color: #c62828;
+}
+
+.distance-info {
+  font-size: 0.85rem;
+  color: rgba(0, 0, 0, 0.6);
+  margin-top: 4px;
+}
+
+/* Offline notice */
+.offline-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background-color: #eceff1;
+  border: 1px solid #b0bec5;
+  color: #37474f;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.offline-dismiss {
+  flex: none;
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #546e7a;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.offline-dismiss:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* Map Container */
+#map-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  contain: strict;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+.gps-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  color: #1976d2;
+}
+
+.gps-btn:hover {
+  background: #f5f5f5;
+}
+
+.gps-btn:active {
+  background: #e0e0e0;
+}
+
+/* Legend */
+.legend {
+  padding: 8px 12px;
+  background: #fafafa;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  /* The legend must never push the action buttons out of reach. With 100 zones
+     it ran ~34 rows; the buttons sit below it, and on Android the outer
+     content-overflow scroll could not get to them (device matrix F5, run 2).
+     A required geofence field then had no reachable control, especially if
+     the form depended on manual placement. Bounding the legend keeps the buttons a fixed distance
+     from the top whatever the zone count, which does not depend on any scroll
+     working. Scrolling within the legend is the nice-to-have on top. */
+  max-height: 130px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.legend:empty {
+  display: none;
+}
+
+/* External directions link */
+.navigate-row {
+  margin-bottom: 12px;
+}
+
+.navigate-link {
+  display: inline-block;
+  padding: 10px 16px;
+  min-height: 44px;
+  box-sizing: border-box;
+  line-height: 24px;
+  border-radius: 6px;
+  border: 1px solid #1976d2;
+  background: white;
+  color: #1976d2;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.navigate-link:hover {
+  background: #e3f2fd;
+}
+
+.navigate-link:active {
+  background: #bbdefb;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.action-btn {
+  padding: 12px 20px;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #1976d2;
+  background: white;
+  color: #1976d2;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 100px;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background: #e3f2fd;
+}
+
+.action-btn:active {
+  background: #bbdefb;
+}
+
+.action-btn-warning {
+  border-color: #f57c00;
+  color: #f57c00;
+}
+
+.action-btn-warning:hover {
+  background: #fff3e0;
+}
+
+.action-btn-warning:active {
+  background: #ffe0b2;
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Override Dialog */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.dialog {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  max-width: 90%;
+  width: 400px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.dialog h3 {
+  margin: 0 0 12px;
+  color: #333;
+}
+
+.dialog p {
+  margin: 0 0 16px;
+  color: #666;
+}
+
+.dialog textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Hidden response field */
+.response {
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  border: 1px solid #047CC2;
+  box-sizing: border-box;
+}
+
+.is-read-only .response {
+  outline: none;
+  background-color: rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+/* GPS Marker Pulse Animation */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.gps-marker-pulse {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(25, 118, 210, 0.4);
+  animation: pulse 2s infinite;
+}
+
+/* Leaflet overrides for better touch targets */
+.leaflet-control-zoom a {
+  width: 44px !important;
+  height: 44px !important;
+  line-height: 44px !important;
+  font-size: 20px !important;
+}
+
+/* Layer control styling */
+.leaflet-control-layers {
+  border-radius: 6px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+.leaflet-control-layers-toggle {
+  width: 40px !important;
+  height: 40px !important;
+  background-image: none !important;
+  position: relative;
+}
+
+.leaflet-control-layers-toggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath d='M11 1L1 6l10 5 10-5-10-5z' fill='%23555' stroke='%23555' stroke-width='0.5'/%3E%3Cpath d='M1 11l10 5 10-5' fill='none' stroke='%23555' stroke-width='1.5'/%3E%3Cpath d='M1 16l10 5 10-5' fill='none' stroke='%23555' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 22px 22px;
+}
+
+.leaflet-control-layers label {
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+.leaflet-control-layers-selector {
+  margin-right: 8px;
+}
+
+/* Auto-advance countdown */
+.countdown-text {
+  font-size: 0.85rem;
+  color: #2e7d32;
+  margin-top: 8px;
+  font-style: italic;
+}
